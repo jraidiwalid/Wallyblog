@@ -1,0 +1,14 @@
+{% extends "blog/base.html" %}
+{% block title %}{{ post.title }} — Wally blog{% endblock %}
+{% block content %}
+<article class="article">
+  <a class="back-link" href="{% url 'blog:home' %}">← Back to all stories</a>
+  <header class="article__header">
+    <p class="eyebrow">A story from Wally</p>
+    <h1>{{ post.title }}</h1>
+    <p class="post-meta">By {{ post.author.get_full_name|default:post.author.username }} · <time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"F j, Y" }}</time></p>
+  </header>
+  <div class="article__content">{{ post.content|linebreaks }}</div>
+  <a class="back-link back-link--bottom" href="{% url 'blog:home' %}">← Back to all stories</a>
+</article>
+{% endblock %}

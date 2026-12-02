@@ -1,0 +1,22 @@
+{% extends "blog/base.html" %}
+{% block title %}Wally blog — Notes, stories, and ideas{% endblock %}
+{% block content %}
+<section class="intro" aria-labelledby="page-title">
+  <p class="eyebrow">A personal journal</p>
+  <h1 id="page-title">Stories worth a quiet moment.</h1>
+  <p class="intro__text">Welcome to Wally blog — a place for notes, ideas, and things learned along the way.</p>
+</section>
+<section aria-labelledby="latest-title">
+  <div class="section-heading"><h2 id="latest-title">Latest writing</h2><span>Fresh from the notebook</span></div>
+  {% for post in posts %}
+    <article class="post-card">
+      <p class="post-meta"><time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"F j, Y" }}</time></p>
+      <h3><a href="{% url 'blog:post_detail' post.slug %}">{{ post.title }}</a></h3>
+      <p>{{ post.content|truncatewords:35 }}</p>
+      <a class="read-link" href="{% url 'blog:post_detail' post.slug %}" aria-label="Read {{ post.title }}">Read story <span aria-hidden="true">→</span></a>
+    </article>
+  {% empty %}
+    <div class="empty-state"><h3>No posts yet</h3><p>There’s nothing here just yet. Please check back soon.</p></div>
+  {% endfor %}
+</section>
+{% endblock %}
